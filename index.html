@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadil & Hamza — Mariage · 5 Septembre 2026</title>
+<meta name="description" content="Invitation au mariage de Hadil et Hamza, le 5 Septembre 2026 à l'Hôtel Khayem Garden, Nabeul, Tunisie.">
+<meta property="og:title" content="Hadil & Hamza — Invitation au Mariage">
+<meta property="og:description" content="Le 5 Septembre 2026 · Hôtel Khayem Garden · Nabeul, Tunisie">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   DESIGN TOKENS — Luxury Romantic
+══════════════════════════════════════ */
+:root {
+  --burg:       #5A1020;
+  --burg-mid:   #7A1A2E;
+  --burg-light: #A84455;
+  --rose:       #C8917A;
+  --rose-pale:  #E8C9BC;
+  --ivory:      #FAF6EE;
+  --parch:      #F2E8D8;
+  --linen:      #EAD9C4;
+  --champ:      #C8A96A;
+  --champ-pale: #E4D09A;
+  --champ-soft: #F0E4C4;
+  --ink:        #1A100C;
+  --ink-mid:    #4A2E24;
+  --ink-muted:  #8A6858;
+  --white:      #FEFCF8;
+
+  --f-serif:  'Cormorant Garamond', Georgia, serif;
+  --f-script: 'Great Vibes', cursive;
+  --f-sans:   'Jost', sans-serif;
+
+  --ease: cubic-bezier(.25,.46,.45,.94);
+  --expo: cubic-bezier(.19,1,.22,1);
+  --back: cubic-bezier(.34,1.56,.64,1);
+}
+
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-weight: 300;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* paper texture */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:9000; mix-blend-mode:multiply;
+}
+
+/* ══════════════════════════════════════
+   FLOATING PETALS
+══════════════════════════════════════ */
+.petal {
+  position: fixed;
+  border-radius: 50% 0 50% 0;
+  pointer-events: none;
+  animation: petalFall linear infinite;
+  z-index: 1;
+}
+@keyframes petalFall {
+  0%   { transform: translateY(-10vh) rotate(0deg) scale(0); opacity:0; }
+  5%   { opacity:1; transform: translateY(0vh) rotate(30deg) scale(1); }
+  95%  { opacity:.4; }
+  100% { transform: translateY(108vh) rotate(600deg) scale(.5); opacity:0; }
+}
+
+/* ══════════════════════════════════════
+   ENVELOPE SCENE
+══════════════════════════════════════ */
+#scene {
+  position: fixed; inset:0; z-index:800;
+  background: var(--ivory);
+  display: flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  overflow:hidden;
+  transition: opacity 1.6s var(--ease), visibility 1.6s;
+}
+#scene.away { opacity:0; visibility:hidden; pointer-events:none; }
+
+/* warm radial glow */
+#scene::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 50%, rgba(90,16,32,.06) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(200,169,106,.06) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(200,145,122,.04) 0%, transparent 55%);
+}
+
+/* floral corner SVG-text decorations */
+.scene-floral {
+  position:absolute; pointer-events:none;
+  font-size:clamp(6rem,15vw,13rem); line-height:1;
+  color: var(--rose-pale); opacity:.3; user-select:none;
+}
+.scene-floral.tl { top:-1.5rem; left:-2rem; transform:rotate(-12deg); }
+.scene-floral.tr { top:-1.5rem; right:-2rem; transform:rotate(12deg) scaleX(-1); }
+.scene-floral.bl { bottom:-1.5rem; left:-2rem; transform:rotate(168deg); }
+.scene-floral.br { bottom:-1.5rem; right:-2rem; transform:rotate(192deg) scaleX(-1); }
+
+.scene-pre {
+  font-family: var(--f-sans); font-size:.58rem; font-weight:300;
+  letter-spacing:.65em; text-transform:uppercase; color:var(--burg);
+  margin-bottom:1.5rem;
+  opacity:0; animation:riseIn .9s .3s var(--expo) forwards;
+}
+.scene-names {
+  font-family: var(--f-script); font-size:clamp(3.5rem,10vw,6.5rem);
+  color:var(--ink); line-height:.95; text-align:center;
+  text-shadow: 0 2px 40px rgba(90,16,32,.1);
+  margin-bottom:2.8rem;
+  opacity:0; animation:riseIn 1.2s .5s var(--expo) forwards;
+}
+
+/* ornament divider */
+.orn {
+  display:flex; align-items:center; justify-content:center; gap:1rem;
+  margin-bottom:1.5rem;
+  opacity:0; animation:riseIn .9s .42s var(--expo) forwards;
+}
+.orn-line {
+  flex:1; max-width:90px; height:.5px;
+  background: linear-gradient(to right, transparent, var(--champ-pale));
+}
+.orn-line.r { background: linear-gradient(to left, transparent, var(--champ-pale)); }
+.orn-dot { font-family:var(--f-serif); font-size:.9rem; color:var(--champ); }
+
+/* ── ENVELOPE ── */
+.env-wrap {
+  position:relative; width:clamp(290px,50vw,520px);
+  opacity:0; animation:riseIn 1.1s .85s var(--expo) forwards;
+  cursor:pointer; user-select:none; perspective:1600px;
+}
+.env-stage {
+  position:relative; width:100%; padding-bottom:60%;
+  filter:
+    drop-shadow(0 28px 60px rgba(90,16,32,.16))
+    drop-shadow(0 6px 16px rgba(90,16,32,.08));
+}
+
+/* body — warm parchment */
+.env-body {
+  position:absolute; inset:0;
+  background:linear-gradient(158deg,#EEE0CC,#E4D0B8);
+  border-radius:3px; border:.5px solid rgba(200,169,106,.45);
+  overflow:hidden;
+}
+.env-body::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(255,255,255,.2) 0%, transparent 45%);
+}
+/* fold triangles */
+.env-fl,.env-fr { position:absolute; bottom:0; width:0; height:0; }
+.env-fl {
+  left:0; border-style:solid;
+  border-width:0 0 clamp(95px,31vw,188px) clamp(145px,26vw,258px);
+  border-color:transparent transparent rgba(180,148,100,.14) transparent;
+}
+.env-fr {
+  right:0; border-style:solid;
+  border-width:0 clamp(145px,26vw,258px) clamp(95px,31vw,188px) 0;
+  border-color:transparent rgba(180,148,100,.14) transparent transparent;
+}
+/* diagonal creases */
+.env-crease { position:absolute; inset:0; overflow:hidden; border-radius:3px; }
+.env-crease::before,.env-crease::after {
+  content:''; position:absolute; bottom:0; height:.5px; width:140%;
+  background:linear-gradient(to right, transparent, rgba(180,148,100,.18), transparent);
+  transform-origin:left center;
+}
+.env-crease::before { left:0; transform:rotate(-20deg); }
+.env-crease::after  { right:0; transform:rotate(20deg) translateX(-40%); }
+
+/* flap */
+.env-flap {
+  position:absolute; top:0; left:0; right:0; z-index:10;
+  transform-origin:top center; transform-style:preserve-3d;
+  transition:transform 1.7s var(--ease);
+}
+.env-flap svg { width:100%; display:block; }
+.env-flap.open { transform:rotateX(-186deg); }
+
+/* wax seal */
+.wax {
+  position:absolute; top:40%; left:50%;
+  transform:translate(-50%,-50%); z-index:12;
+  transition:opacity .65s var(--ease), transform .65s var(--ease);
+}
+.wax.gone { opacity:0; transform:translate(-50%,-50%) scale(.15); }
+.seal-disc {
+  width:68px; height:68px; border-radius:50%;
+  background:radial-gradient(circle at 36% 30%, #B82840 0%, #7A1A2E 50%, #5A1020 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--f-script); font-size:1.6rem;
+  color:rgba(250,240,220,.9);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.18),
+    inset 0 -2px 0 rgba(0,0,0,.2),
+    0 6px 28px rgba(90,16,32,.4),
+    0 0 0 3px rgba(200,169,106,.28);
+  position:relative;
+}
+.seal-disc::after {
+  content:''; position:absolute; inset:6px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.14);
+}
+
+.scene-hint {
+  font-family:var(--f-sans); font-size:.55rem; letter-spacing:.5em;
+  text-transform:uppercase; color:rgba(90,16,32,.35);
+  margin-top:1.8rem; text-align:center;
+  animation:pulsate 2.8s ease-in-out infinite;
+}
+@keyframes pulsate { 0%,100%{opacity:.2} 50%{opacity:1} }
+@keyframes riseIn {
+  from { opacity:0; transform:translateY(26px); }
+  to   { opacity:1; transform:none; }
+}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+#nav {
+  position:fixed; top:0; left:0; right:0; z-index:400;
+  padding:1.4rem 3rem;
+  display:flex; align-items:center; justify-content:space-between;
+  opacity:0; transform:translateY(-14px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease),background .4s,box-shadow .4s;
+  pointer-events:none;
+}
+#nav.vis { opacity:1; transform:none; pointer-events:all; }
+#nav.scrolled {
+  background:rgba(250,246,238,.94);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 rgba(200,169,106,.25);
+}
+.nav-logo { font-family:var(--f-script); font-size:2rem; color:var(--burg); text-decoration:none; }
+.nav-links { display:flex; gap:2.5rem; list-style:none; }
+.nav-links a {
+  font-family:var(--f-sans); font-size:.6rem; font-weight:400;
+  letter-spacing:.3em; text-transform:uppercase;
+  color:var(--ink-mid); text-decoration:none; position:relative; transition:color .3s;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-3px; left:0; right:0;
+  height:.5px; background:var(--burg);
+  transform:scaleX(0); transform-origin:right; transition:transform .4s var(--ease);
+}
+.nav-links a:hover { color:var(--burg); }
+.nav-links a:hover::after { transform:scaleX(1); transform-origin:left; }
+@media(max-width:768px){ .nav-links{display:none} #nav{padding:1.1rem 1.4rem} }
+
+/* ══════════════════════════════════════
+   MAIN
+══════════════════════════════════════ */
+#main { opacity:0; visibility:hidden; transition:opacity 1.2s var(--ease),visibility 1.2s; }
+#main.vis { opacity:1; visibility:visible; }
+
+/* scroll reveals */
+.reveal {
+  opacity:0; transform:translateY(34px);
+  transition:opacity 1s var(--ease), transform 1s var(--ease);
+}
+.reveal.in { opacity:1; transform:none; }
+.d1{transition-delay:.12s} .d2{transition-delay:.22s}
+.d3{transition-delay:.32s} .d4{transition-delay:.42s} .d5{transition-delay:.52s}
+
+/* ══════════════════════════════════════
+   SHARED
+══════════════════════════════════════ */
+.wrap { max-width:1060px; margin:0 auto; padding:0 2rem; }
+.section { padding:8rem 2rem; }
+
+.eyebrow {
+  font-family:var(--f-sans); font-size:.56rem; font-weight:400;
+  letter-spacing:.65em; text-transform:uppercase; color:var(--burg);
+  text-align:center; margin-bottom:.8rem;
+}
+.stitle {
+  font-family:var(--f-serif); font-size:clamp(2.2rem,5.5vw,4rem);
+  font-weight:400; font-style:italic; color:var(--ink);
+  text-align:center; line-height:1.1; margin-bottom:.5rem;
+}
+.ssub {
+  font-family:var(--f-serif); font-style:italic; font-size:1rem;
+  color:var(--ink-muted); text-align:center; max-width:520px;
+  margin:0 auto 3.5rem; line-height:1.9;
+}
+.divider {
+  display:flex; align-items:center; justify-content:center; gap:1.2rem;
+  margin:1.6rem 0;
+}
+.div-line {
+  flex:1; max-width:100px; height:.5px;
+  background:linear-gradient(to right, transparent, var(--champ-pale));
+}
+.div-line.r { background:linear-gradient(to left, transparent, var(--champ-pale)); }
+.div-dot { font-family:var(--f-serif); font-size:.9rem; color:var(--champ); }
+
+/* ══════════════════════════════════════
+   HERO — after envelope opens
+══════════════════════════════════════ */
+#hero {
+  min-height:100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center; padding:9rem 2rem 6rem;
+  position:relative; overflow:hidden;
+}
+/* warm floral bg gradients */
+#hero::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(90,16,32,.07) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 45% at 0% 110%, rgba(200,145,122,.05) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 45% at 100% 110%, rgba(200,169,106,.04) 0%, transparent 55%);
+}
+/* floral corner accents */
+.hero-floral { position:absolute; pointer-events:none; user-select:none; font-size:clamp(7rem,18vw,16rem); line-height:1; color:var(--rose-pale); opacity:.28; }
+.hero-floral.tl { top:-1rem; left:-2rem; transform:rotate(-12deg); }
+.hero-floral.tr { top:-1rem; right:-2rem; transform:rotate(12deg) scaleX(-1); }
+.hero-floral.bl { bottom:0; left:-2rem; transform:rotate(168deg); }
+.hero-floral.br { bottom:0; right:-2rem; transform:rotate(192deg) scaleX(-1); }
+
+.hero-tag {
+  font-family:var(--f-sans); font-size:.56rem; font-weight:300;
+  letter-spacing:.7em; text-transform:uppercase; color:var(--burg);
+  margin-bottom:1.5rem;
+}
+.hero-together {
+  font-family:var(--f-serif); font-style:italic; font-size:1.05rem;
+  color:var(--ink-muted); letter-spacing:.1em; margin-bottom:2.8rem;
+}
+.hero-names {
+  font-family:var(--f-script); font-size:clamp(4.5rem,16vw,11rem);
+  color:var(--ink); line-height:.85;
+  text-shadow:0 2px 50px rgba(90,16,32,.1);
+  white-space:normal; text-align:center; margin-bottom:1.4rem;
+}
+.hero-amp {
+  font-size:.48em; color:var(--burg); display:block;
+  line-height:1.2; margin-top:.05em; margin-bottom:-.3em;
+}
+.hero-date {
+  font-family:var(--f-serif); font-size:clamp(.9rem,2vw,1.15rem);
+  font-weight:300; letter-spacing:.28em; color:var(--ink-muted); margin-bottom:.5rem;
+}
+.hero-venue {
+  font-family:var(--f-serif); font-style:italic; font-size:clamp(.85rem,1.8vw,1.05rem);
+  color:var(--rose); letter-spacing:.1em; margin-bottom:3rem;
+}
+
+/* CTA buttons */
+.cta-row { display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap; }
+.btn-main {
+  font-family:var(--f-sans); font-size:.6rem; font-weight:400;
+  letter-spacing:.4em; text-transform:uppercase;
+  color:var(--white); background:var(--burg);
+  padding:1rem 2.4rem; border-radius:2px; border:none;
+  cursor:pointer; text-decoration:none; position:relative; overflow:hidden;
+  transition:transform .35s var(--back), box-shadow .35s;
+  display:inline-block;
+}
+.btn-main::before {
+  content:''; position:absolute; inset:0; background:var(--burg-mid);
+  transform:scaleX(0); transform-origin:left; transition:transform .5s var(--ease);
+}
+.btn-main:hover { transform:translateY(-3px); box-shadow:0 12px 40px rgba(90,16,32,.28); }
+.btn-main:hover::before { transform:scaleX(1); }
+.btn-main span { position:relative; z-index:1; }
+
+.btn-ghost {
+  font-family:var(--f-sans); font-size:.6rem; font-weight:400;
+  letter-spacing:.4em; text-transform:uppercase;
+  color:var(--burg); background:transparent;
+  padding:1rem 2.4rem; border-radius:2px;
+  border:.5px solid rgba(90,16,32,.35);
+  cursor:pointer; text-decoration:none; display:inline-block;
+  transition:background .35s, color .35s, transform .35s var(--back);
+}
+.btn-ghost:hover { background:var(--burg); color:var(--white); transform:translateY(-3px); }
+
+/* scroll hint */
+.scroll-hint {
+  position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:.5rem;
+}
+.scroll-hint span {
+  font-family:var(--f-sans); font-size:.5rem; letter-spacing:.4em;
+  text-transform:uppercase; color:var(--ink-muted);
+}
+.scroll-bar {
+  width:1px; height:50px;
+  background:linear-gradient(to bottom, var(--burg), transparent);
+  animation:scrollDrop 2.2s ease-in-out infinite;
+}
+@keyframes scrollDrop {
+  0%   {transform:scaleY(0);transform-origin:top;opacity:0}
+  45%  {transform:scaleY(1);transform-origin:top;opacity:1}
+  55%  {transform:scaleY(1);transform-origin:bottom;opacity:1}
+  100% {transform:scaleY(0);transform-origin:bottom;opacity:0}
+}
+
+/* ══════════════════════════════════════
+   INVITATION CARD SECTION
+══════════════════════════════════════ */
+#invitation { background:var(--parch); padding:8rem 2rem; position:relative; overflow:hidden; }
+#invitation::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%, rgba(90,16,32,.04) 0%, transparent 65%);
+}
+
+.inv-card {
+  max-width:680px; margin:3rem auto 0;
+  background:var(--white);
+  border:.5px solid rgba(200,169,106,.3);
+  border-radius:3px; padding:4rem 3rem;
+  text-align:center; position:relative;
+  box-shadow:0 20px 70px rgba(90,16,32,.1), 0 4px 20px rgba(90,16,32,.06);
+}
+/* gold corner accents */
+.inv-card::before,.inv-card::after {
+  content:'✿'; position:absolute;
+  font-size:2rem; color:rgba(200,169,106,.25);
+  line-height:1;
+}
+.inv-card::before { top:1.2rem; left:1.4rem; }
+.inv-card::after  { bottom:1.2rem; right:1.4rem; transform:rotate(180deg); }
+
+.inv-top {
+  font-family:var(--f-sans); font-size:.55rem; font-weight:300;
+  letter-spacing:.55em; text-transform:uppercase; color:var(--burg);
+  margin-bottom:1.5rem; opacity:.8;
+}
+.inv-names {
+  font-family:var(--f-script); font-size:clamp(2.8rem,7vw,4.5rem);
+  color:var(--ink); line-height:1; margin-bottom:.8rem;
+}
+.inv-rule { width:50px; height:.5px; background:var(--champ); margin:.9rem auto; opacity:.6; }
+.inv-text {
+  font-family:var(--f-serif); font-style:italic; font-size:1rem;
+  color:var(--ink-muted); line-height:2; max-width:480px; margin:0 auto;
+}
+.inv-date-block {
+  margin-top:2rem; padding:1.5rem; background:var(--parch);
+  border:.5px solid rgba(200,169,106,.2); border-radius:2px;
+}
+.inv-date {
+  font-family:var(--f-serif); font-size:1.25rem; font-weight:500;
+  color:var(--burg); letter-spacing:.12em; margin-bottom:.3rem;
+}
+.inv-place {
+  font-family:var(--f-sans); font-size:.65rem; font-weight:300;
+  letter-spacing:.25em; text-transform:uppercase; color:var(--ink-muted);
+}
+
+/* ══════════════════════════════════════
+   PROGRAMME
+══════════════════════════════════════ */
+#programme { padding:8rem 2rem; position:relative; }
+#programme::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 55% 60% at 100% 50%, rgba(90,16,32,.04) 0%, transparent 65%);
+}
+
+.prog-cards {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+  gap:1.4rem; margin-top:3rem; max-width:900px; margin-left:auto; margin-right:auto;
+}
+.prog-card {
+  background:var(--white);
+  border:.5px solid rgba(200,169,106,.28);
+  border-top:2px solid var(--burg);
+  border-radius:3px; padding:2.5rem 2rem;
+  position:relative; overflow:hidden;
+  transition:transform .45s var(--back), box-shadow .45s var(--ease);
+  text-align:center;
+}
+/* floral corner accent */
+.prog-card::after {
+  content:'✿'; position:absolute; bottom:.8rem; right:1rem;
+  font-size:1.2rem; color:rgba(200,169,106,.15); line-height:1;
+}
+.prog-card:hover { transform:translateY(-7px); box-shadow:0 24px 60px rgba(90,16,32,.1); }
+
+.prog-icon { font-size:1.5rem; margin-bottom:1rem; display:block; }
+.prog-label {
+  font-family:var(--f-sans); font-size:.54rem; font-weight:400;
+  letter-spacing:.45em; text-transform:uppercase; color:var(--burg);
+  margin-bottom:.7rem; opacity:.85;
+}
+.prog-title {
+  font-family:var(--f-serif); font-size:1.3rem; font-weight:500;
+  color:var(--ink); margin-bottom:.6rem; line-height:1.2;
+}
+.prog-text { font-size:.82rem; color:var(--ink-muted); line-height:1.85; }
+
+/* ══════════════════════════════════════
+   DRESS CODE
+══════════════════════════════════════ */
+#dresscode { background:var(--parch); padding:8rem 2rem; position:relative; overflow:hidden; }
+
+.dc-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:1.5rem; max-width:720px; margin:3rem auto 0;
+}
+@media(max-width:600px){ .dc-grid{ grid-template-columns:1fr; } }
+
+.dc-card {
+  border-radius:3px; padding:3rem 2.2rem; text-align:center;
+  position:relative; overflow:hidden;
+  transition:transform .4s var(--back), box-shadow .4s;
+}
+.dc-card:hover { transform:translateY(-6px); box-shadow:0 22px 60px rgba(90,16,32,.13); }
+
+.dc-card.ceremony {
+  background:var(--white);
+  border:.5px solid rgba(200,169,106,.28);
+  border-top:2px solid var(--burg);
+}
+.dc-card.party {
+  background:var(--burg);
+  border:.5px solid rgba(200,169,106,.3);
+}
+.dc-card::before {
+  content:'✿'; position:absolute; top:1rem; right:1.2rem;
+  font-size:1.4rem; color:rgba(200,169,106,.18); line-height:1;
+}
+
+.dc-time {
+  font-family:var(--f-sans); font-size:.52rem; font-weight:400;
+  letter-spacing:.55em; text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.dc-card.ceremony .dc-time { color:var(--burg); }
+.dc-card.party .dc-time { color:rgba(250,240,220,.55); }
+
+.dc-title {
+  font-family:var(--f-serif); font-size:1.6rem; font-style:italic;
+  line-height:1.1; margin-bottom:.5rem;
+}
+.dc-card.ceremony .dc-title { color:var(--ink); }
+.dc-card.party .dc-title { color:var(--champ-soft); }
+
+.dc-rule { width:35px; height:.5px; margin:.8rem auto; opacity:.4; }
+.dc-card.ceremony .dc-rule { background:var(--champ); }
+.dc-card.party .dc-rule { background:rgba(255,255,255,.4); }
+
+.dc-desc {
+  font-family:var(--f-serif); font-style:italic; font-size:.95rem; line-height:1.75;
+}
+.dc-card.ceremony .dc-desc { color:var(--ink-muted); }
+.dc-card.party .dc-desc { color:rgba(250,240,220,.65); }
+
+.dc-swatches { display:flex; justify-content:center; gap:.8rem; margin-top:1.2rem; flex-wrap:wrap; }
+.swatch {
+  width:46px; height:46px; border-radius:50%;
+  box-shadow:0 4px 14px rgba(0,0,0,.12), 0 0 0 .5px rgba(200,169,106,.2);
+  transition:transform .35s var(--back), box-shadow .35s;
+  cursor:default;
+}
+.swatch:hover { transform:scale(1.14) translateY(-4px); box-shadow:0 10px 28px rgba(0,0,0,.18); }
+
+.dc-note {
+  font-family:var(--f-serif); font-style:italic; font-size:.9rem;
+  color:var(--ink-muted); text-align:center; max-width:440px;
+  margin:2rem auto 0; line-height:1.85;
+}
+
+/* ══════════════════════════════════════
+   COUNTDOWN
+══════════════════════════════════════ */
+#countdown-section {
+  background:var(--burg); padding:7rem 2rem;
+  position:relative; overflow:hidden; text-align:center;
+}
+/* floral overlay */
+#countdown-section::before {
+  content:'✿  ✾  ✿  ✾  ✿  ✾  ✿';
+  position:absolute; top:2rem; left:0; right:0; text-align:center;
+  font-size:1.1rem; color:rgba(255,255,255,.06); letter-spacing:3.5rem;
+  pointer-events:none;
+}
+#countdown-section::after {
+  content:'✿  ✾  ✿  ✾  ✿  ✾  ✿';
+  position:absolute; bottom:2rem; left:0; right:0; text-align:center;
+  font-size:1.1rem; color:rgba(255,255,255,.06); letter-spacing:3.5rem;
+  pointer-events:none;
+}
+
+.cd-title {
+  font-family:var(--f-serif); font-style:italic;
+  font-size:clamp(1.2rem,3vw,1.8rem); color:rgba(250,240,220,.7);
+  margin-bottom:3rem; line-height:1.5; position:relative;
+}
+.cd-title::before {
+  content:''; display:block;
+  width:40px; height:.5px; background:rgba(200,169,106,.4);
+  margin:0 auto 1.5rem;
+}
+.countdown {
+  display:flex; align-items:flex-start;
+  justify-content:center; gap:clamp(.8rem,4vw,3rem);
+  position:relative;
+}
+.cd-item { text-align:center; }
+.cd-box {
+  background:rgba(255,255,255,.06);
+  border:.5px solid rgba(200,169,106,.2);
+  border-radius:2px; padding:1.2rem 1.6rem;
+  min-width:80px; margin-bottom:.8rem;
+  backdrop-filter:blur(4px);
+  transition:background .3s;
+}
+.cd-box:hover { background:rgba(255,255,255,.09); }
+.cd-num {
+  display:block; font-family:var(--f-serif);
+  font-size:clamp(2.2rem,5vw,3.5rem); font-weight:300;
+  color:var(--champ-soft); line-height:1;
+}
+.cd-lbl {
+  display:block; font-family:var(--f-sans); font-size:.5rem;
+  font-weight:300; letter-spacing:.35em; text-transform:uppercase;
+  color:rgba(250,240,220,.4);
+}
+.cd-sep {
+  font-family:var(--f-serif); font-size:2rem;
+  color:rgba(200,169,106,.3); align-self:flex-start; padding-top:1rem;
+}
+
+/* ══════════════════════════════════════
+   NOTRE HISTOIRE
+══════════════════════════════════════ */
+#histoire { padding:8rem 2rem; background:var(--parch); position:relative; overflow:hidden; }
+#histoire::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 0% 50%, rgba(200,145,122,.04) 0%, transparent 55%);
+}
+
+.story-blocks { max-width:800px; margin:3rem auto 0; }
+.story-block {
+  display:grid; grid-template-columns:1fr 2fr;
+  gap:3rem; align-items:center;
+  padding:3rem 0;
+  border-bottom:.5px solid rgba(200,169,106,.18);
+  position:relative;
+}
+.story-block:last-child { border:none; }
+.story-block:nth-child(even) { grid-template-columns:2fr 1fr; }
+.story-block:nth-child(even) .story-num { order:2; }
+.story-block:nth-child(even) .story-content { order:1; }
+
+@media(max-width:600px) {
+  .story-block,.story-block:nth-child(even) { grid-template-columns:1fr; }
+  .story-block:nth-child(even) .story-num,
+  .story-block:nth-child(even) .story-content { order:unset; }
+}
+
+.story-num {
+  text-align:center;
+}
+.story-num-big {
+  font-family:var(--f-serif); font-size:5rem; font-weight:300;
+  color:rgba(90,16,32,.08); line-height:1; display:block;
+}
+.story-num-label {
+  font-family:var(--f-sans); font-size:.52rem; font-weight:400;
+  letter-spacing:.45em; text-transform:uppercase; color:var(--burg);
+  opacity:.7; margin-top:-.5rem; display:block;
+}
+
+.story-content {}
+.story-title {
+  font-family:var(--f-serif); font-size:1.6rem; font-style:italic;
+  color:var(--ink); margin-bottom:.8rem; line-height:1.2;
+}
+.story-text { font-size:.88rem; color:var(--ink-muted); line-height:1.9; }
+.story-img-placeholder {
+  width:100%; aspect-ratio:4/3;
+  background:linear-gradient(135deg, var(--linen), var(--parch));
+  border-radius:2px; border:.5px solid rgba(200,169,106,.2);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--f-serif); font-style:italic; font-size:.8rem;
+  color:var(--ink-muted); letter-spacing:.1em;
+  position:relative; overflow:hidden;
+}
+.story-img-placeholder::before {
+  content:'✿'; position:absolute; top:1rem; right:1.2rem;
+  font-size:2rem; color:rgba(200,169,106,.2); line-height:1;
+}
+
+/* ══════════════════════════════════════
+   RSVP
+══════════════════════════════════════ */
+#rsvp { padding:8rem 2rem; position:relative; overflow:hidden; }
+#rsvp::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 70% 55% at 50% 100%, rgba(90,16,32,.04) 0%, transparent 60%);
+}
+
+.rsvp-card {
+  max-width:560px; margin:0 auto;
+  background:var(--white);
+  border:.5px solid rgba(200,169,106,.28);
+  border-radius:3px; padding:3.5rem 3rem;
+  box-shadow:0 20px 60px rgba(90,16,32,.09);
+  position:relative; overflow:hidden;
+}
+.rsvp-card::before {
+  content:'✿'; position:absolute; top:1.2rem; right:1.5rem;
+  font-size:1.8rem; color:rgba(200,169,106,.2); line-height:1;
+}
+.rsvp-card::after {
+  content:'✿'; position:absolute; bottom:1.2rem; left:1.5rem;
+  font-size:1.8rem; color:rgba(200,169,106,.2); line-height:1; transform:rotate(180deg);
+}
+
+.f-group { margin-bottom:1.4rem; }
+.f-label {
+  display:block; font-family:var(--f-sans); font-size:.54rem; font-weight:400;
+  letter-spacing:.42em; text-transform:uppercase; color:var(--burg);
+  margin-bottom:.6rem; opacity:.85;
+}
+.f-input, .f-select, .f-textarea {
+  width:100%; background:var(--ivory);
+  border:.5px solid rgba(200,169,106,.3); border-radius:2px;
+  padding:.85rem 1rem;
+  font-family:var(--f-serif); font-size:.95rem; color:var(--ink);
+  outline:none; transition:border-color .35s var(--ease), background .3s;
+  -webkit-appearance:none; appearance:none;
+}
+.f-input::placeholder,.f-textarea::placeholder { color:rgba(138,104,88,.4); font-style:italic; }
+.f-input:focus,.f-select:focus,.f-textarea:focus {
+  border-color:rgba(90,16,32,.45); background:var(--white);
+}
+.f-select option { background:var(--white); color:var(--ink); }
+.f-textarea { resize:none; height:90px; }
+
+.f-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+@media(max-width:500px){ .f-row{ grid-template-columns:1fr; } }
+
+.rsvp-btns { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.8rem; }
+@media(max-width:500px){ .rsvp-btns{ grid-template-columns:1fr; } }
+
+.btn-accept {
+  font-family:var(--f-sans); font-size:.58rem; font-weight:400;
+  letter-spacing:.3em; text-transform:uppercase;
+  color:var(--white); background:var(--burg);
+  padding:.95rem 1rem; border-radius:2px; border:none;
+  cursor:pointer; text-align:center;
+  transition:background .3s, transform .35s var(--back);
+}
+.btn-accept:hover { background:var(--burg-mid); transform:translateY(-2px); }
+
+.btn-decline {
+  font-family:var(--f-sans); font-size:.58rem; font-weight:400;
+  letter-spacing:.3em; text-transform:uppercase;
+  color:var(--burg); background:transparent;
+  padding:.95rem 1rem; border-radius:2px;
+  border:.5px solid rgba(90,16,32,.3); cursor:pointer; text-align:center;
+  transition:background .3s, color .3s, transform .35s var(--back);
+}
+.btn-decline:hover { background:rgba(90,16,32,.06); transform:translateY(-2px); }
+
+.rsvp-success {
+  display:none; text-align:center; padding:2rem;
+}
+.rsvp-success.show { display:block; }
+.rsvp-success-script {
+  font-family:var(--f-script); font-size:3rem; color:var(--burg);
+  margin-bottom:.5rem; display:block;
+}
+.rsvp-success p {
+  font-family:var(--f-serif); font-style:italic; font-size:.95rem;
+  color:var(--ink-muted); line-height:1.9;
+}
+
+/* ══════════════════════════════════════
+   FINAL SECTION
+══════════════════════════════════════ */
+#finale {
+  background:var(--burg); padding:9rem 2rem;
+  position:relative; overflow:hidden; text-align:center;
+}
+/* animated floral shadows */
+#finale::before {
+  content:'✿'; position:absolute; top:-3rem; left:-3rem;
+  font-size:16rem; color:rgba(255,255,255,.03); line-height:1;
+  animation:floralSpin 40s linear infinite;
+  pointer-events:none;
+}
+#finale::after {
+  content:'✿'; position:absolute; bottom:-3rem; right:-3rem;
+  font-size:16rem; color:rgba(255,255,255,.03); line-height:1;
+  animation:floralSpin 55s linear infinite reverse;
+  pointer-events:none;
+}
+@keyframes floralSpin { to{transform:rotate(360deg)} }
+
+.finale-script {
+  font-family:var(--f-script); font-size:clamp(2.2rem,7vw,5rem);
+  color:rgba(234,217,196,.4); line-height:1; margin-bottom:1.5rem;
+  position:relative;
+}
+.finale-title {
+  font-family:var(--f-serif); font-style:italic;
+  font-size:clamp(1.6rem,4vw,3rem); color:var(--champ-soft);
+  line-height:1.2; margin-bottom:1.2rem; position:relative;
+}
+.finale-text {
+  font-family:var(--f-serif); font-style:italic; font-size:1rem;
+  color:rgba(250,240,220,.55); max-width:480px; margin:0 auto 2rem;
+  line-height:2; position:relative;
+}
+.finale-signature {
+  font-family:var(--f-script); font-size:clamp(2.5rem,7vw,4.5rem);
+  color:rgba(234,217,196,.7); margin-bottom:2.5rem; display:block; position:relative;
+}
+.btn-finale {
+  display:inline-block;
+  font-family:var(--f-sans); font-size:.62rem; font-weight:400;
+  letter-spacing:.45em; text-transform:uppercase;
+  color:var(--burg); background:var(--champ-soft);
+  padding:1.1rem 2.8rem; border-radius:2px; border:none;
+  cursor:pointer; text-decoration:none; position:relative;
+  transition:transform .35s var(--back), box-shadow .35s;
+}
+.btn-finale:hover { transform:translateY(-4px); box-shadow:0 16px 50px rgba(0,0,0,.25); }
+
+/* ══════════════════════════════════════
+   FOOTER — ivory elegant
+══════════════════════════════════════ */
+#footer {
+  background: var(--parch);
+  border-top: .5px solid rgba(200,169,106,.25);
+  padding: 4rem 2rem;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1rem; text-align: center;
+}
+.footer-mono {
+  font-family: var(--f-script); font-size: 3rem;
+  color: var(--burg); line-height: 1;
+  text-shadow: 0 2px 20px rgba(90,16,32,.12);
+}
+.footer-date {
+  font-family: var(--f-sans); font-size: .52rem; font-weight: 300;
+  letter-spacing: .5em; text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.footer-rule {
+  width: 50px; height: .5px;
+  background: rgba(200,169,106,.4); margin: .2rem auto;
+}
+.footer-mail {
+  font-family: var(--f-sans); font-size: .6rem; letter-spacing: .2em;
+  color: var(--ink-muted); text-decoration: none; transition: color .3s;
+}
+.footer-mail:hover { color: var(--burg); }
+
+/* ══════════════════════════════════════
+   LIEU (ACCESS)
+══════════════════════════════════════ */
+#lieu { background:var(--parch); padding:8rem 2rem; }
+
+.lieu-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:3rem; align-items:start; margin-top:3rem;
+  max-width:900px; margin-left:auto; margin-right:auto;
+}
+@media(max-width:680px){ .lieu-grid{ grid-template-columns:1fr; } }
+
+.lieu-item { padding:1.5rem 0; border-bottom:.5px solid rgba(200,169,106,.18); }
+.lieu-item:first-child { padding-top:0; }
+.lieu-item:last-child { border:none; }
+.lieu-lbl {
+  font-family:var(--f-sans); font-size:.52rem; font-weight:400;
+  letter-spacing:.45em; text-transform:uppercase; color:var(--burg);
+  margin-bottom:.4rem; opacity:.8;
+}
+.lieu-val {
+  font-family:var(--f-serif); font-size:1.05rem; font-style:italic;
+  color:var(--ink); line-height:1.35; margin-bottom:.25rem;
+}
+.lieu-det { font-size:.82rem; color:var(--ink-muted); line-height:1.8; }
+
+.map-box {
+  width:100%; aspect-ratio:4/3;
+  background:var(--linen); border-radius:3px;
+  border:.5px solid rgba(200,169,106,.25);
+  position:relative; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  transition:border-color .3s;
+}
+.map-box:hover { border-color:rgba(90,16,32,.35); }
+.map-box::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(200,169,106,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,169,106,.07) 1px, transparent 1px);
+  background-size:34px 34px;
+}
+.map-pin { width:14px; height:22px; position:relative; z-index:2; animation:pinFloat 2.4s ease-in-out infinite; }
+.map-pin::before {
+  content:''; position:absolute; top:0; left:50%; width:14px; height:14px;
+  border-radius:50% 50% 50% 0; background:var(--burg);
+  transform:translateX(-50%) rotate(-45deg);
+  box-shadow:0 0 18px rgba(90,16,32,.45);
+}
+.map-pin::after {
+  content:''; position:absolute; bottom:0; left:50%; width:7px; height:3px;
+  border-radius:50%; background:rgba(0,0,0,.12); transform:translateX(-50%);
+}
+@keyframes pinFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.map-caption {
+  position:absolute; bottom:1rem; left:0; right:0; text-align:center;
+  font-family:var(--f-sans); font-size:.55rem; letter-spacing:.3em;
+  text-transform:uppercase; color:var(--ink-muted);
+}
+</style>
+</head>
+<body>
+
+<!-- petals container -->
+<div id="petals-container" aria-hidden="true"></div>
+
+<!-- ═══════════  SCENE  ═══════════ -->
+<div id="scene" role="dialog" aria-modal="true" aria-label="Invitation au mariage de Hadil et Hamza">
+
+  <!-- floral corners -->
+  <div class="scene-floral tl" aria-hidden="true">✿</div>
+  <div class="scene-floral tr" aria-hidden="true">✿</div>
+  <div class="scene-floral bl" aria-hidden="true">✿</div>
+  <div class="scene-floral br" aria-hidden="true">✿</div>
+
+  <p class="scene-pre">Invitation au Mariage</p>
+
+  <div class="orn" aria-hidden="true">
+    <span class="orn-line"></span>
+    <span class="orn-dot">❧</span>
+    <span class="orn-line r"></span>
+  </div>
+
+  <p class="scene-names">Hadil &amp; Hamza</p>
+
+  <div class="env-wrap" id="envWrap" role="button" tabindex="0" aria-label="Cliquez pour ouvrir l'invitation">
+    <div class="env-stage">
+
+      <!-- body -->
+      <div class="env-body">
+        <div class="env-crease"></div>
+        <div class="env-fl"></div>
+        <div class="env-fr"></div>
+      </div>
+
+      <!-- flap -->
+      <div class="env-flap" id="envFlap" aria-hidden="true">
+        <svg viewBox="0 0 520 310" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#EAD8C0"/>
+              <stop offset="100%" stop-color="#D8C4A0"/>
+            </linearGradient>
+          </defs>
+          <polygon points="0,0 520,0 260,310" fill="url(#fg)"/>
+          <polygon points="1.5,0 518.5,0 260,307" fill="none" stroke="rgba(200,169,106,.55)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <!-- wax seal -->
+      <div class="wax" id="wax" aria-hidden="true">
+        <div class="seal-disc">H&amp;H</div>
+      </div>
+
+    </div>
+    <p class="scene-hint" id="sceneHint">Cliquez pour ouvrir</p>
+  </div>
+</div>
+
+<!-- ═══════════  NAV  ═══════════ -->
+<nav id="nav" aria-label="Navigation">
+  <a class="nav-logo" href="#hero">H &amp; H</a>
+  <ul class="nav-links">
+    <li><a href="#invitation">Invitation</a></li>
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#dresscode">Dress Code</a></li>
+    <li><a href="#histoire">Notre Histoire</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════  MAIN  ═══════════ -->
+<div id="main">
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-floral tl" aria-hidden="true">✿</div>
+    <div class="hero-floral tr" aria-hidden="true">✿</div>
+    <div class="hero-floral bl" aria-hidden="true">✿</div>
+    <div class="hero-floral br" aria-hidden="true">✿</div>
+
+    <p class="hero-tag reveal">Mariage · 5 Septembre 2026</p>
+    <p class="hero-together reveal d1">Ensemble avec leurs familles</p>
+
+    <h1 class="hero-names reveal d2">
+      Hadil<br>
+      <span class="hero-amp">&amp;</span><br>
+      Hamza
+    </h1>
+
+    <p class="hero-date reveal d3">05 Septembre 2026</p>
+    <p class="hero-venue reveal d3">Hôtel Khayem Garden — Nabeul, Tunisie</p>
+
+    <div class="divider reveal d4">
+      <span class="div-line"></span>
+      <span class="div-dot">❧</span>
+      <span class="div-line r"></span>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Découvrir</span>
+      <div class="scroll-bar"></div>
+    </div>
+  </section>
+
+  <!-- ── INVITATION CARD ── -->
+  <section id="invitation">
+    <div class="wrap">
+      <p class="eyebrow reveal">Une célébration de l'amour</p>
+      <h2 class="stitle reveal d1">Votre présence est notre plus beau cadeau</h2>
+      <div class="divider reveal d2"><span class="div-line"></span><span class="div-dot">❧</span><span class="div-line r"></span></div>
+
+      <div class="inv-card reveal d2">
+        <p class="inv-top">Ensemble avec leurs familles</p>
+        <p class="inv-names">Hadil &amp; Hamza</p>
+        <div class="inv-rule"></div>
+        <p class="inv-text">
+          « Et parmi Ses signes, Il a créé pour vous, de vous-mêmes, des épouses afin que vous trouviez en elles la quiétude. »
+          <br><br>
+          C'est avec une immense joie et beaucoup d'émotion que nous vous invitons à célébrer le début de notre nouvelle vie ensemble.
+          <br><br>
+          Votre présence à nos côtés rendra cette journée encore plus précieuse et inoubliable.
+        </p>
+        <div class="inv-rule" style="margin-top:1.8rem"></div>
+        <div class="inv-date-block">
+          <p class="inv-date">05 Septembre 2026</p>
+          <p class="inv-place">Hôtel Khayem Garden · Nabeul, Tunisie</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROGRAMME ── -->
+  <section id="programme">
+    <div class="wrap">
+      <p class="eyebrow reveal">Le Déroulement</p>
+      <h2 class="stitle reveal d1">Le Programme</h2>
+      <div class="divider reveal d2"><span class="div-line"></span><span class="div-dot">❧</span><span class="div-line r"></span></div>
+
+      <div class="prog-cards">
+        <div class="prog-card reveal d1">
+          <span class="prog-icon">💍</span>
+          <p class="prog-label">Cérémonie</p>
+          <h3 class="prog-title">Mariage</h3>
+          <p class="prog-text">18h00 — 19h00<br>Hôtel Khayem Garden<br>Nabeul, Tunisie</p>
+        </div>
+        <div class="prog-card reveal d2">
+          <span class="prog-icon">🎊</span>
+          <p class="prog-label">Soirée Jeune</p>
+          <h3 class="prog-title">White Sensation Party</h3>
+          <p class="prog-text">20h00 — 00h00<br>Hôtel Khayem Garden<br>Tenues blanches &amp; ivoire</p>
+        </div>
+        <div class="prog-card reveal d3">
+          <span class="prog-icon">🏨</span>
+          <p class="prog-label">Hébergement</p>
+          <h3 class="prog-title">Sur place</h3>
+          <p class="prog-text">Les invités souhaitant séjourner peuvent réserver directement à l'Hôtel Khayem Garden.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DRESS CODE ── -->
+  <div id="dresscode">
+    <div class="section wrap">
+      <p class="eyebrow reveal">Tenue de Soirée</p>
+      <h2 class="stitle reveal d1">Dress Code</h2>
+      <div class="divider reveal d2"><span class="div-line"></span><span class="div-dot">❧</span><span class="div-line r"></span></div>
+
+      <div class="dc-grid reveal d2">
+        <div class="dc-card ceremony">
+          <span class="dc-time">Cérémonie · 18h</span>
+          <p class="dc-title">Élégance &amp; Raffinement</p>
+          <div class="dc-rule"></div>
+          <p class="dc-desc">Class · Tuxedo · Chic</p>
+          <div class="dc-swatches">
+            <div class="swatch" style="background:#1C1C1C" title="Noir"></div>
+            <div class="swatch" style="background:#2C2420" title="Charbon"></div>
+            <div class="swatch" style="background:#4A4035" title="Havane"></div>
+          </div>
+        </div>
+        <div class="dc-card party">
+          <span class="dc-time">Soirée Jeune · 20h</span>
+          <p class="dc-title">White Sensation ✦</p>
+          <div class="dc-rule"></div>
+          <p class="dc-desc">Tenues blanches ou ivoire uniquement</p>
+          <div class="dc-swatches">
+            <div class="swatch" style="background:#FFFFFF;border:1.5px solid rgba(200,169,106,.4)" title="Blanc"></div>
+            <div class="swatch" style="background:#F5EDE0" title="Ivoire"></div>
+            <div class="swatch" style="background:#E8D8B4" title="Crème"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="dc-note reveal d3">
+        Nous vous invitons à respecter les thèmes vestimentaires afin de rendre cette célébration encore plus magique.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── COUNTDOWN ── -->
+  <section id="countdown-section" aria-label="Compte à rebours">
+    <div class="wrap">
+      <p class="cd-title reveal">
+        « Chaque jour nous rapproche de ce moment unique »
+      </p>
+      <div class="countdown reveal d2" id="countdown" aria-live="polite">
+        <div class="cd-item">
+          <div class="cd-box"><span class="cd-num" id="cd-d">--</span></div>
+          <span class="cd-lbl">Jours</span>
+        </div>
+        <span class="cd-sep" aria-hidden="true">·</span>
+        <div class="cd-item">
+          <div class="cd-box"><span class="cd-num" id="cd-h">--</span></div>
+          <span class="cd-lbl">Heures</span>
+        </div>
+        <span class="cd-sep" aria-hidden="true">·</span>
+        <div class="cd-item">
+          <div class="cd-box"><span class="cd-num" id="cd-m">--</span></div>
+          <span class="cd-lbl">Minutes</span>
+        </div>
+        <span class="cd-sep" aria-hidden="true">·</span>
+        <div class="cd-item">
+          <div class="cd-box"><span class="cd-num" id="cd-s">--</span></div>
+          <span class="cd-lbl">Secondes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NOTRE HISTOIRE ── -->
+  <section id="histoire">
+    <div class="wrap">
+      <p class="eyebrow reveal">Notre Histoire</p>
+      <h2 class="stitle reveal d1">Notre Histoire</h2>
+      <div class="divider reveal d2"><span class="div-line"></span><span class="div-dot">❧</span><span class="div-line r"></span></div>
+
+      <div class="story-blocks">
+
+        <div class="story-block reveal">
+          <div class="story-num">
+            <span class="story-num-big">01</span>
+            <span class="story-num-label">Une Rencontre</span>
+          </div>
+          <div class="story-content">
+            <h3 class="story-title">Une Rencontre</h3>
+            <p class="story-text">
+              Certaines histoires commencent dans la douceur d'un instant suspendu, là où les regards se croisent et où quelque chose de nouveau commence à exister, silencieusement, entre deux âmes.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-block reveal d1">
+          <div class="story-num">
+            <span class="story-num-big">02</span>
+            <span class="story-num-label">Une Évidence</span>
+          </div>
+          <div class="story-content">
+            <h3 class="story-title">Une Évidence</h3>
+            <p class="story-text">
+              Il y a dans certaines rencontres une évidence douce et absolue. Celle qui ne se discute pas, ne se questionne pas. Celle qui s'installe naturellement, comme une promesse faite sans paroles.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-block reveal d2">
+          <div class="story-num">
+            <span class="story-num-big">03</span>
+            <span class="story-num-label">L'Éternité</span>
+          </div>
+          <div class="story-content">
+            <h3 class="story-title">Le Début de l'Éternité</h3>
+            <p class="story-text">
+              Et puis vient le moment où l'on décide que cette histoire mérite d'être célébrée, entourée de ceux qu'on aime, sous les étoiles d'une nuit tunisienne inoubliable.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LIEU ── -->
+  <section id="lieu">
+    <div class="wrap">
+      <p class="eyebrow reveal">Nous Rejoindre</p>
+      <h2 class="stitle reveal d1">Accès &amp; Lieu</h2>
+      <div class="divider reveal d2"><span class="div-line"></span><span class="div-dot">❧</span><span class="div-line r"></span></div>
+
+      <div class="lieu-grid">
+        <div class="reveal">
+          <div class="lieu-item">
+            <p class="lieu-lbl">Lieu</p>
+            <p class="lieu-val">Hôtel Khayem Garden</p>
+            <p class="lieu-det">Nabeul, Cap Bon, Tunisie</p>
+          </div>
+          <div class="lieu-item">
+            <p class="lieu-lbl">Depuis Tunis</p>
+            <p class="lieu-val">~1h en voiture</p>
+            <p class="lieu-det">Autoroute A1 direction Hammamet,<br>puis route GP2 vers Nabeul.<br>Taxi ou location conseillés.</p>
+          </div>
+          <div class="lieu-item">
+            <p class="lieu-lbl">Depuis Hammamet</p>
+            <p class="lieu-val">~15 minutes</p>
+            <p class="lieu-det">Route côtière vers Nabeul.<br>Taxi disponible depuis le centre-ville.</p>
+          </div>
+          <div class="lieu-item">
+            <p class="lieu-lbl">Aéroport</p>
+            <p class="lieu-val">Tunis-Carthage</p>
+            <p class="lieu-det">Principal aéroport international.<br>Navettes et taxis disponibles.</p>
+          </div>
+        </div>
+        <div class="reveal d2">
+          <a href="https://maps.google.com/?q=Hotel+Khayem+Garden+Nabeul+Tunisie" target="_blank" rel="noopener" style="display:block;text-decoration:none">
+            <div class="map-box" role="img" aria-label="Ouvrir dans Google Maps — Hôtel Khayem Garden">
+              <div class="map-pin" aria-hidden="true"></div>
+              <p class="map-caption">📍 Hôtel Khayem Garden · Nabeul — Ouvrir dans Maps ↗</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINALE ── -->
+  <section id="finale">
+    <div class="wrap">
+      <p class="finale-script reveal">Et ainsi commence…</p>
+      <h2 class="finale-title reveal d1">notre plus belle aventure</h2>
+      <p class="finale-text reveal d2">
+        Nous avons hâte de célébrer cette journée inoubliable entourés des personnes qui comptent le plus pour nous.
+      </p>
+      <span class="finale-signature reveal d3">Hadil &amp; Hamza</span>
+    </div>
+  </section>
+
+</div><!-- /main -->
+
+<script>
+/* PETALS */
+(function(){
+  const c = document.getElementById('petals-container');
+  const colors = [
+    'rgba(200,145,122,.2)',
+    'rgba(200,169,106,.15)',
+    'rgba(90,16,32,.1)',
+    'rgba(234,217,196,.18)'
+  ];
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const s = Math.random()*9+4;
+    p.style.cssText =
+      `width:${s}px;height:${s*1.6}px;left:${Math.random()*100}%;`+
+      `background:${colors[Math.floor(Math.random()*colors.length)]};`+
+      `border-radius:${Math.random()>.5?'50% 0 50% 0':'40% 60% 40% 60%'};`+
+      `animation-duration:${Math.random()*14+9}s;`+
+      `animation-delay:${Math.random()*14}s;`;
+    c.appendChild(p);
+  }
+})();
+
+/* ENVELOPE OPEN */
+let opened = false;
+const envWrap  = document.getElementById('envWrap');
+const envFlap  = document.getElementById('envFlap');
+const wax      = document.getElementById('wax');
+const sceneHint= document.getElementById('sceneHint');
+const scene    = document.getElementById('scene');
+const main     = document.getElementById('main');
+const nav      = document.getElementById('nav');
+
+function openEnvelope() {
+  if(opened) return;
+  opened = true;
+  sceneHint.style.opacity = '0';
+
+  // 1 — seal fades away
+  wax.classList.add('gone');
+
+  // 2 — flap opens
+  setTimeout(() => envFlap.classList.add('open'), 380);
+
+  // 3 — reveal landing page
+  setTimeout(() => {
+    scene.classList.add('away');
+    main.classList.add('vis');
+    nav.classList.add('vis');
+    startCountdown();
+    startReveal();
+    startNav();
+  }, 2000);
+}
+
+envWrap.addEventListener('click', openEnvelope);
+envWrap.addEventListener('keypress', e => {
+  if(e.key === 'Enter' || e.key === ' ') openEnvelope();
+});
+
+/* COUNTDOWN */
+function startCountdown() {
+  const target = new Date('2026-09-05T18:00:00');
+  const ids = ['cd-d','cd-h','cd-m','cd-s'];
+  function tick() {
+    const diff = Math.max(0, target - new Date());
+    [
+      Math.floor(diff / 86400000),
+      Math.floor((diff % 86400000) / 3600000),
+      Math.floor((diff % 3600000) / 60000),
+      Math.floor((diff % 60000) / 1000)
+    ].forEach((v,i) => {
+      document.getElementById(ids[i]).textContent = String(v).padStart(2,'0');
+    });
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+/* SCROLL REVEAL */
+function startReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+/* NAV */
+function startNav() {
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 55);
+  }, { passive: true });
+}
+
+/* RSVP */
+function acceptRSVP() {
+  const prenom   = document.getElementById('rp-prenom').value.trim();
+  const presence = document.getElementById('rp-presence').value;
+  if(!prenom || !presence) {
+    alert('Merci de remplir votre prénom et votre présence.');
+    return;
+  }
+  document.getElementById('rsvp-form').style.display = 'none';
+  document.getElementById('rsvp-ok').classList.add('show');
+}
+function declineRSVP() {
+  document.getElementById('rsvp-form').style.display = 'none';
+  document.getElementById('rsvp-ok').classList.add('show');
+  document.querySelector('.rsvp-success-script').textContent = 'Merci de nous avoir informés';
+  document.querySelector('#rsvp-ok p').innerHTML =
+    'Votre réponse a bien été reçue.<br>Vous nous manquerez, mais nous garderons une pensée pour vous.<br><br><em>Hadil &amp; Hamza</em>';
+}
+</script>
+</body>
+</html>
